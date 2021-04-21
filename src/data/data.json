@@ -1,0 +1,42 @@
+{
+  "users": {
+    "ID1": {
+      "username": "Hero",
+      "email": "hero@test.com"
+    },
+    "ID2": {
+      "username": "Bot",
+      "email": "bot@test.com"
+    }
+  },
+  "Tabs": {
+    "Tab1": {
+      "name": "works",
+      "userId": "ID1"
+    },
+    "Tab2": {
+      "name": "ToDo",
+      "userId": "ID2"
+    }
+  },
+  "Pages": {
+    "P1": {
+      "name": "Project",
+      "parentId": "Tab1"
+    },
+    "P2": {
+      "name": "Game",
+      "parentId": "Tab1"
+    }
+  },
+  "Tasks": {
+    "T1": {
+      "name": "Finish",
+      "parentId": "P1"
+    },
+    "T2": {
+      "name": "Yet",
+      "parentId": "P1"
+    }
+  }
+}
