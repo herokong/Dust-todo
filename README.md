@@ -2,6 +2,9 @@
 
 A Quasar Framework app
 
+## DEMO
+https://dust-todo-lab.web.app/#/
+
 ## Install the dependencies
 ```bash
 npm install
