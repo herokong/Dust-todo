@@ -1,43 +1,15 @@
 <template>
-<div class="row">
-
-  <q-item 
-  v-ripple
-  @click="changeStatus"
-  clickable
-  class="col-11 col-md-11"
-  >
-
-    <q-item-section side top>
-      <q-checkbox :value="complete" class="check-box-task"/>
-    </q-item-section>
-
-    <q-item-section>
-      <q-item-label :class="{ 'line-through' : complete }">{{ name }}</q-item-label>
-      <q-item-label :class="{ 'line-through' : complete }" caption>
-        <!-- TODO: change this description format too elipses when it is too long -->
-        {{ descrip }}
-      </q-item-label>
-    </q-item-section>
-
-    <q-item-section side>
-      <div class="row q-mr-lg">
-          <q-icon name="event" size="20px" />
-      </div>
-      <div class="row q-mt-xs">
-          <q-item-label caption>
-            {{ date }}
-          </q-item-label>
-      </div>
-    </q-item-section>
-
-  </q-item>
-
-  <q-btn icon="more_horiz" unelevated 
-    class="col-1 col-sm-1"
-    size="12px"
-    dense
-  >
+<div class="dust-task">
+  <button type="button" role="checkbox" :aria-checked="String(complete)"
+    class="dust-toggle" @click="changeStatus">
+    <q-icon :name="complete ? 'check_box' : 'check_box_outline_blank'" size="24px" />
+    <span class="dust-task-body">
+      <strong>{{ name }}</strong>
+      <small v-if="descrip">{{ descrip }}</small>
+    </span>
+    <span class="dust-date"><q-icon name="event" size="16px" /> {{ date }}</span>
+  </button>
+  <q-btn flat round icon="more_horiz" :aria-label="'Actions for ' + name">
     <q-menu anchor="bottom middle" self="top middle">
       <q-list dense style="min-width: 100px">
 
@@ -56,9 +28,9 @@
   <q-dialog v-model="editTask" persistent>
     <EditTask @closePopUp="editTask = false"
       :id="id"
-      :name="getTask(id).name"
-      :descrip="getTask(id).descrip"
-      :date="getTask(id).date"
+      :name="name"
+      :descrip="descrip"
+      :date="date"
     />
   </q-dialog>
 
@@ -66,7 +38,7 @@
 </template>
 
 <script>
-import { mapGetters,mapActions } from 'vuex'
+import { mapActions } from 'vuex'
 export default {
   components: {
     EditTask: require('../Form/EditTask.vue').default,
@@ -95,8 +67,9 @@ export default {
 
       prompToDeleteTask(id) {
         this.$q.dialog({
-          title: 'Confirm',
-          message: 'Do you want to delete this Task?',
+          title: 'Delete task?',
+          message: this.name,
+          ok: 'Delete',
           cancel: true,
           persistent: true,
         }).onOk(() => {
@@ -104,19 +77,5 @@ export default {
         })   
       },
     },
-  computed: {
-    ...mapGetters('Tasks',[
-      'getTask'
-    ]),
-    }
-}
+ }
 </script>
-
-<style>
-.line-through {
-  text-decoration: line-through;
-}
-.check-box-task{
-  pointer-events: none;
-}
-</style>

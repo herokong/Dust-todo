@@ -1,5 +1,5 @@
 <template>
-  <q-card>
+  <q-card class="dust-dialog">
 
     <q-card-section>
       <div class="text-h6">Create New Tab</div>
@@ -7,15 +7,15 @@
 
     <form @submit.prevent="submitForm">
       <q-card-section>
-        <q-input outlined v-model="tabName" label="Tab Name"
-            :rules="[val => !!val || 'Field is required']"
+        <q-input outlined autofocus color="black" v-model="tabName" label="Tab Name"
+            :rules="[val => !!(val || '').trim() || 'Field is required']"
             ref="name"
         ></q-input>
       </q-card-section>
 
       <q-card-actions align="right">
         <q-btn flat label="Cancel" color="black" v-close-popup></q-btn>
-        <q-btn flat label="Submit" color="black" type="submit" ></q-btn>
+        <q-btn unelevated label="Create tab" color="black" type="submit" ></q-btn>
       </q-card-actions>
     </form>
     

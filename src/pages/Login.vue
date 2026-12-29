@@ -1,27 +1,18 @@
 <template>
-<div class="q-pa-md text-center absolute-center login-box">
-  <div class="q-gutter-y-md" bordered style="max-width: 600px">
-    <q-list >
-
-      <!-- Button for different UI for login.-->
-      <q-item clickable to="/signin/email&password" v-ripple class="bg-grey-4" >
-        <q-item-section avatar>
-          <q-icon name="far fa-envelope" />
-        </q-item-section>
-        <q-item-section>Login with email and password</q-item-section>
+  <div class="dust-login">
+    <img src="~assets/pics/logo.png" alt="">
+    <h1>Welcome to DUST-ToDo</h1>
+    <q-list>
+      <q-item clickable to="/signin/email&password" v-ripple class="bg-black text-white">
+        <q-item-section avatar><q-icon name="far fa-envelope" /></q-item-section>
+        <q-item-section>Continue with email</q-item-section>
       </q-item>
-
-      
-      <q-item clickable v-ripple class="bg-grey-4 q-mt-sm" @click="signInAnonymous">
-        <q-item-section avatar>
-          <q-icon name="mdi-incognito" />
-        </q-item-section>
-        <q-item-section>Let's give a try</q-item-section>
+      <q-item clickable v-ripple class="bg-grey-3 q-mt-sm" @click="signInAnonymous">
+        <q-item-section avatar><q-icon name="mdi-incognito" /></q-item-section>
+        <q-item-section>Try as a guest</q-item-section>
       </q-item>
-
     </q-list>
   </div>
-</div>
 </template>
 
 <script>
@@ -38,9 +29,3 @@ export default {
   }
 }
 </script>
-
-<style>
-.login-box{
-  min-width: 300px;
-}
-</style>

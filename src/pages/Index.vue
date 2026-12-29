@@ -1,65 +1,47 @@
 <template>
-<div>
-  
-  <!-- middle page logo -->
-  <q-page class="flex flex-center row" v-if="Object.keys(allTabs).length == 0">
-    <img
-      alt="BHD Logo"
-      src="~assets/pics/logo.png"
-      style="opacity: 0.3"
-      class="icon cursor-pointer"
-      id="index-logo"
-      draggable="false"
-      @click="tut = true"
-    >
+  <q-page class="dust-workspace">
+    <div class="dust-heading">
+      <h1>My tabs</h1>
+      <q-btn unelevated no-caps color="black" icon="add" label="New tab" @click="creating = true" />
+    </div>
+    <div v-if="Object.keys(allTabs).length" class="dust-grid">
+      <MenuCard v-for="(tab, id) in allTabs" :key="id" :id="id"
+        :title="tab.name" :count="pageCounts[id] || 0" />
+    </div>
+    <div v-else class="dust-empty">
+      <button class="dust-mascot" aria-label="Open the guide" @click="tut = true">
+        <img alt="" src="~assets/pics/logo.png" draggable="false">
+      </button>
+      <h2>Start with a tab</h2>
+      <p>Try “School” for your first tab, then add a page for each course.</p>
+    </div>
+    <q-btn flat no-caps icon="help_outline" label="Quick guide" @click="tut = true" />
+    <q-dialog v-model="tut"><Guide /></q-dialog>
+    <q-dialog v-model="creating"><CreateTab @closePopUp="creating = false" /></q-dialog>
   </q-page>
-
-  <q-dialog v-model="tut">
-  <Guide 
-    :toggle='tut'
-  />
-  </q-dialog>
-
-  <div class="row">
-    <MenuCard
-      v-for="(tab,key) in allTabs"
-      :key="key"
-      :title='tab.name'
-      :id="key" 
-    />
-  </div>
-
-</div>
 </template>
 
 <script>
-import { mapGetters} from 'vuex'
+import { mapGetters } from 'vuex'
+import MenuCard from '../components/Menu/MenuCard.vue'
+import Guide from '../components/Guide/Guide.vue'
+import CreateTab from '../components/Tabs/CreateTab.vue'
 
 export default {
-  components: {
-    MenuCard: require('../components/Menu/MenuCard.vue').default,
-    Guide: require('../components/Guide/Guide.vue').default
-  },
+  components: { MenuCard, Guide, CreateTab },
   data () {
-    return {
-      tut: false
-    }
+    return { tut: false, creating: false }
   },
   computed: {
-    ...mapGetters('Tabs',[
-      'allTabs',
-    ]),
-  },
+    ...mapGetters('Tabs', ['allTabs']),
+    ...mapGetters('Pages', ['Pages']),
+    pageCounts () {
+      const counts = {}
+      Object.values(this.Pages).forEach(({ parentId }) => {
+        counts[parentId] = (counts[parentId] || 0) + 1
+      })
+      return counts
+    }
+  }
 }
 </script>
-
-<style>
-#index-logo {
-  width: 320px;
-  user-select: none;
-  -moz-user-select: none;
-  -webkit-user-drag: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-}
-</style>

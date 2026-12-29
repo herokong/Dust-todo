@@ -1,15 +1,15 @@
 <template>
 <div class="row">
 
-  <q-item tag="label" v-ripple class="col-9 col-md-9" >
+  <q-item clickable :to="'/task/' + id" active-class="bg-grey-8" class="col">
 
-    <q-item-section @click="$router.push('/task/' + id).catch(err => {})">
-          <q-item-label class="text-white"><q-icon class="far fa-copy q-pr-md" color="grey-6" /> {{ name }}</q-item-label>
+    <q-item-section>
+          <q-item-label class="text-white"><q-icon name="far fa-copy" class="q-pr-md" color="grey-6" /> {{ name }}</q-item-label>
     </q-item-section>
     
   </q-item>
 
-  <q-btn class="col-2 col-md-2" text-color="white" icon="delete" unelevated @click.stop="prompDeleteTab(pId)" :dense="true" />
+  <q-btn class="col-2 col-md-2" text-color="white" icon="delete" :aria-label="'Delete page ' + name" unelevated @click.stop="prompDeleteTab(pId)" :dense="true" />
 
 </div>
 </template>
@@ -35,11 +35,13 @@ export default {
     prompDeleteTab(id) {
       this.$q.dialog({
         title: 'Confirm',
-        message: 'Do you want to delete this tab?',
+        message: 'Delete the page “' + this.name + '”?',
+        ok: 'Delete',
         cancel: true,
         persistent: true,
       }).onOk(() => {
         this.deletePage(id)
+        if (this.$route.path === '/task/' + id) this.$router.replace('/tab/' + this.parentId)
       })
     },
     

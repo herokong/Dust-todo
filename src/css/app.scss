@@ -1,1 +1,86 @@
-// app global css in SCSS form
+// Shared spacing for the tab, page and task views.
+.dust-workspace {
+  max-width: 1040px;
+  margin: auto;
+  padding: 36px 5% 64px;
+}
+.dust-workspace h1, .dust-workspace h2, .dust-login h1 {
+  margin: 0;
+  font: 500 28px/1.25 Roboto, sans-serif;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.dust-workspace h2 { font-size: 18px; margin: 28px 0 12px; }
+.dust-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.dust-heading .q-btn, .dust-dialog .q-btn { min-height: 42px; border-radius: 6px; }
+.dust-brand, .dust-back, .dust-tile { color: inherit; text-decoration: none; }
+.dust-user { max-width: 32%; margin-right: 8px; }
+.dust-back { display: inline-block; padding: 8px 0 18px; color: #555; overflow-wrap: anywhere; }
+.dust-back:hover { text-decoration: underline; }
+.dust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.dust-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 10px;
+  border-radius: 8px;
+  text-align: center;
+  color: black;
+}
+.dust-tile:hover, .dust-tile:focus { background: #f1f1f1; }
+.dust-tile strong { font-size: 16px; font-weight: 500; overflow-wrap: anywhere; max-width: 100%; margin: 8px 0 4px; }
+.dust-tile small, .dust-summary { color: #595959; font-size: 14px; }
+.dust-summary { margin-bottom: 8px; }
+.dust-empty { text-align: center; color: #555; padding: 7vh 0; }
+.dust-empty h2 { color: #171717; margin-top: 16px; }
+.dust-mascot { border: none; background: transparent; cursor: pointer; padding: 0; }
+.dust-mascot img { width: 160px; opacity: .36; }
+.dust-mascot:hover img, .dust-mascot:focus img { opacity: .7; }
+.dust-task { display: flex; align-items: center; padding: 10px 8px; }
+.dust-toggle {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  text-align: left;
+  padding: 8px;
+  color: inherit;
+  font: inherit;
+}
+.dust-toggle:hover { background: rgba(0,0,0,.035); }
+.dust-task-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dust-task-body strong { font-weight: 500; font-size: 16px; }
+.dust-toggle[aria-checked=true] strong { text-decoration: line-through; }
+.dust-task-body small, .dust-date { display: block; color: #525252; font-size: 13px; margin-top: 4px; }
+.dust-date { white-space: nowrap; }
+.dust-dialog { width: 420px; padding: 8px; }
+.dust-dialog .q-card__actions { padding: 8px 16px; }
+.dust-login { width: 100%; max-width: 420px; margin: auto; padding: 9vh 20px 32px; text-align: center; }
+.dust-login .q-item { border-radius: 6px; min-height: 52px; }
+.dust-login img { width: 112px; }
+.dust-login h1 { margin: 12px 0 28px; font-size: 24px; }
+.dust-workspace :focus-visible, .dust-brand:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 540px) {
+  .dust-workspace { padding-top: 18px; }
+  .dust-workspace h1 { font-size: 24px; }
+  .dust-toggle { flex-wrap: wrap; gap: 6px 10px; }
+  .dust-date { width: 100%; padding-left: 34px; }
+  .dust-grid { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.q-drawer .q-item__section { overflow-wrap: anywhere; }

@@ -50,12 +50,9 @@ const actions = {
     db.collection('tasks').doc(taskId).set(payload)
   },
 
-  taskChange({commit}, payload){
-    let task = {
-      id: payload.id,
-      details: payload.details
-    }
-    commit('taskChange', task)
+  async taskChange({ commit }, payload) {
+    await db.collection('tasks').doc(payload.id).update(payload.details)
+    commit('taskChange', payload)
   },
 
   deleteTask({ commit }, taskId) {

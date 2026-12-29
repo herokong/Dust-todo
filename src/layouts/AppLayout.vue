@@ -4,32 +4,15 @@
 <!-------------------------------------------------- Layout header ---------------------------------------------------->
     <q-header elevated class="bg-black text-white">
       <q-toolbar>
-        <q-btn dense flat round icon="menu" @click="left = !left" />
+        <q-btn dense flat round icon="menu" aria-label="Toggle tabs" @click="left = !left" />
 
         <q-toolbar-title>
-          <!-- <q-avatar >
-            <img src="../assets/pics/whitelogo.png" id="project-logo">
-          </q-avatar> -->
-          <span id="project-title" class="q-pl-md cursor-pointer" @click="$router.push({ path: '/'}).catch(err=>{})"
-          >DUST-ToDo</span>
+          <router-link class="dust-brand" to="/">DUST-ToDo</router-link>
         </q-toolbar-title>
-
-          <!-- search bar we can implement it after we finish this project -->
-          <!-- <q-input bottom-slots v-model="text" label="Search" class="absolute-center">
-            <template v-slot:before>
-              <q-icon class="fas fa-database"></q-icon>
-            </template>
-
-            <template v-slot:append>
-              <q-icon v-if="text !== ''" name="close" @click="text = ''" class="cursor-pointer"></q-icon>
-              <q-icon name="search"></q-icon>
-            </template>
-          </q-input> -->
-
-          <span id="project-title" class="q-pr-xs">{{ User.name }}</span>
-          <q-btn dense flat round>
+        <span class="dust-user ellipsis">{{ User.name }}</span>
+        <q-btn dense flat round aria-label="Account menu">
             <q-avatar>
-              <img src="../assets/pics/whitelogo.png">
+              <img src="../assets/pics/whitelogo.png" alt="">
             </q-avatar>
               <q-menu>
                 <q-list style="min-width: 200px">
@@ -60,11 +43,11 @@
     
     <!--------------------------------------------Left handside menu bar----------------------------------------------->
     <q-drawer v-model="left" side="left" swipe-close content-class="bg-grey-9">
-      <!-- This menu will be convert into component  -->
 
-      <q-btn text-color="white" icon="add" unelevated class="full-width q-pa-sm" @click="addTab = true"/>
+
+      <q-btn text-color="white" icon="add" label="New tab" no-caps unelevated class="full-width q-pa-sm" @click="addTab = true"/>
       
-      <div class="q-pa-sm q-gutter-md">
+      <div class="q-pa-sm">
         <q-list  bordered padding class="rounded-borders" style="max-width: 350px" 
           v-if="Object.keys(allTabs).length"
         >
@@ -75,7 +58,7 @@
             :id='key'
             :pageCollection='tab.pageCollection'
           />
-          <q-item-label header>{{ tabMessage }}</q-item-label>
+          <q-item-label class="text-grey-4" header>{{ tabMessage }}</q-item-label>
         </q-list>
       </div>
       
@@ -90,7 +73,7 @@
 
 
     <q-page-container>
-      <router-view />
+      <router-view :key="$route.path" />
     </q-page-container>
 
   </q-layout>

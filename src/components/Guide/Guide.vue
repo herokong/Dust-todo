@@ -1,42 +1,33 @@
 <template>
-  <div class=" guide">
-    <q-carousel
-      animated
-      v-model="slide"
-      navigation
-      infinite
-      arrows
-      transition-prev="slide-right"
-      transition-next="slide-left"
-      control-color="black"
-    >
-      <q-carousel-slide :name="1" class="absolute-full uncropped-image"  img-src="~assets/pics/1.png" />
-      <q-carousel-slide :name="2" class="absolute-full uncropped-image"  img-src="~assets/pics/2.png" />
-      <q-carousel-slide :name="3" class="absolute-full uncropped-image"  img-src="~assets/pics/3.png" />
-    </q-carousel>
-</div>
+  <q-card class="dust-dialog">
+    <q-card-section class="row items-center">
+      <div class="text-h6">How DUST-ToDo works</div>
+      <q-space />
+      <q-btn flat round icon="close" aria-label="Close guide" v-close-popup />
+    </q-card-section>
+    <q-list padding>
+      <q-item v-for="step in steps" :key="step.title">
+        <q-item-section avatar><q-icon :name="step.icon" /></q-item-section>
+        <q-item-section>
+          <q-item-label class="text-weight-medium">{{ step.title }}</q-item-label>
+          <q-item-label caption>{{ step.text }}</q-item-label>
+        </q-item-section>
+      </q-item>
+    </q-list>
+  </q-card>
 </template>
 
 <script>
 export default {
-  props: {
-    toggle: Boolean
-  },
   data () {
     return {
-      slide: 1
+      steps: [
+        { icon: 'folder', title: 'Create a tab', text: 'Choose New tab on the home screen. Give it a name like School.' },
+        { icon: 'far fa-file', title: 'Add a page', text: 'Open School and choose New page. You could name it after a course.' },
+        { icon: 'check_box', title: 'Keep track of tasks', text: 'Open the page and choose New task. Tap a task to mark it done or tap it again to reopen it.' },
+        { icon: 'more_horiz', title: 'Make changes', text: 'Use the three dots beside a task to edit or delete it.' }
+      ]
     }
-  },
+  }
 }
 </script>
-
-<style>
-.guide{
-  min-width: 830px;
-}
-.uncropped-image {
-  background-size: contain;  /* don't crop the image  */
-  background-repeat: no-repeat;  /* only show the image one time  */
-  background-color: grey;  /* color to fill empty space with  */
-}
-</style>
