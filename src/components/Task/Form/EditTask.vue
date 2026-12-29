@@ -1,5 +1,5 @@
 <template>
-<q-card style="min-width: 300px" class="q-ma-md">
+<q-card class="dust-dialog">
 
   <q-card-section>
     <div class="text-h6 text-center">Edit Task</div>
@@ -7,30 +7,31 @@
 
   <form @submit.prevent="submitForm">
     <q-card-section class="col q-pa-md">
-      <q-input outlined v-model="editTask.name" label="Name" class="q-pa-md"
-        :rules="[val => !!val || 'Field is required']"
+      <q-input outlined :disable="saving" v-model="editTask.name" label="Task name" autofocus color="black"
+        :rules="[val => !!(val || '').trim() || 'Field is required']"
         ref="name"
       />
-      <q-input outlined v-model="editTask.descrip" label="Description" class="q-pa-md" />
+      <q-input outlined :disable="saving" v-model="editTask.descrip" label="Description (optional)" type="textarea" autogrow class="q-mb-md" color="black" />
 
-      <q-input outlined v-model="editTask.date" label="Date" class="q-pa-md" 
-        :rules="[val => !!val || 'Field is required']" 
+      <q-input outlined :disable="saving" v-model="editTask.date" label="Due date" color="black" 
+        :rules="[val => !!(val || '').trim() || 'Field is required']" 
         ref="date"
         readonly
         >
         <template v-slot:append>
-          <q-icon name="event" class="cursor-pointer">
+          <q-btn type="button" flat round icon="event" color="black" aria-label="Pick a due date">
             <q-popup-proxy ref="qDateProxy" transition-show="scale" transition-hide="scale">
               <q-date color="black" v-model="editTask.date" mask="DD/MM/YYYY" @input="() => closeDatePicker()" />
             </q-popup-proxy>
-          </q-icon>
+          </q-btn>
         </template>
       </q-input>
     </q-card-section>
 
+    <p v-if="error" class="text-negative q-px-md" role="alert">{{ error }}</p>
     <q-card-actions align="right">
-      <q-btn color="black" label="Cancel" v-close-popup />
-      <q-btn color="black" label="Complete Change" type="submit" />
+      <q-btn flat color="black" label="Cancel" :disable="saving" v-close-popup />
+      <q-btn color="black" label="Save" :loading="saving" type="submit" />
     </q-card-actions>
   </form>
 
@@ -49,9 +50,11 @@ export default {
   },
   data() {
     return {
+      saving: false,
+      error: '',
       editTask: {
         name: this.name,
-        descrip: this.descrip,
+        descrip: this.descrip || '',
         date: this.date,
       },
     }
@@ -68,13 +71,22 @@ export default {
         this.submitChange()
       }
     },
-    submitChange() {
+    async submitChange() {
+      if (this.saving) return
+      this.saving = true
+      this.error = ''
       let payload = {
         id: this.id,
-        details: this.editTask
+        details: { ...this.editTask }
       }
-      this.taskChange(payload)
-      this.$emit('closePopUp')
+      try {
+        await this.taskChange(payload)
+        this.$emit('closePopUp')
+      } catch (error) {
+        this.error = 'Could not save your changes. Please try again.'
+      } finally {
+        this.saving = false
+      }
     },
     closeDatePicker() {
       this.$refs.qDateProxy.hide()

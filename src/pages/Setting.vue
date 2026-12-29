@@ -3,7 +3,7 @@
 
   <div class="text-center q-mt-md">
     <img
-      alt="BHD Logo"
+      alt="Dust ToDo"
       src="~assets/pics/logo.png"
       class="icon"
       id="setting-logo"
@@ -48,6 +48,6 @@ export default {
   font-family: "Lucida Console", Monaco, monospace;
 }
 #setting-logo {
-  width: 320px;
+  width: 140px;
 }
 </style>

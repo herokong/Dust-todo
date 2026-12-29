@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md text-center absolute-center login-box">
+  <div class="dust-login">
     <div class="q-gutter-y-md" style="max-width: 600px">
       <q-card>
         <q-tabs
@@ -24,8 +24,8 @@
             <q-form @submit="login">
              <q-input class="q-pa-sm" outlined v-model="loginForm.email" type="email" label="Email" />
              <q-input class="q-pa-sm" outlined v-model="loginForm.pass" type="password" label="Password" />
-             <q-btn color="black" class="q-ma-sm full-width" label="Login" type="submit"/>
-             <q-btn color="black" class="q-ma-sm full-width" label="SignUp" @click="changeTab" />
+             <q-btn color="black" class="q-mt-sm full-width" label="Login" type="submit"/>
+
             </q-form>
 
           </q-tab-panel>
@@ -39,7 +39,7 @@
               <q-input class="q-pa-sm" outlined type="text" v-model="registerForm.name" label="Username" />
               <q-input class="q-pa-sm full-width" outlined type="email" v-model="registerForm.email" label="Email" />
               <q-input class="q-pa-sm" outlined type="password" v-model="registerForm.pass" label="Password" />
-              <q-btn color="black" type="submit" class="q-ma-md full-width" label="Sign Up" />
+              <q-btn color="black" type="submit" class="q-mt-md full-width" label="Sign Up" />
             </q-form>
 
           </q-tab-panel>
@@ -51,7 +51,7 @@
           <q-item-section avatar>
             <q-icon name="keyboard_backspace" />
           </q-item-section>
-            <q-item-section><u>Choose other options</u></q-item-section>
+            <q-item-section><u>Back to sign-in options</u></q-item-section>
         </q-item>
       </q-list>
     </div>
@@ -82,9 +82,7 @@ export default {
       'registerUser',
       'loginUser'
     ]),
-    changeTab() {
-      this.tab = 'signup'
-    },
+
     createUser() {
       this.registerUser(this.registerForm)
     },
